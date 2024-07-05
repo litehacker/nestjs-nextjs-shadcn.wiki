@@ -26,8 +26,8 @@ This project is designed to create a simple ads website where users can register
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/your-username/your-repo.git
-   cd your-repo
+   git clone https://github.com/litehacker/supabase-nextjs-shadcn.git
+   cd supabase-nextjs-shadcn
    ```
 
 2. **Install dependencies:**
