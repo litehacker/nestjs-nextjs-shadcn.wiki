@@ -1,3 +1,9 @@
+Sure, here is the step-by-step guide adapted for using Prisma ORM with your Supabase ads website project:
+
+---
+
+## Home
+
 **Welcome to the Supabase Ads Website Project!**
 
 This project is designed to create a simple ads website where users can register with social accounts, post ads, view ads, and have different roles like user, public, and administrator.
@@ -12,6 +18,7 @@ This project is designed to create a simple ads website where users can register
 ### Technologies
 - **Frontend:** (React/Vue/Angular)
 - **Backend:** Supabase (PostgreSQL, Auth, Storage)
+- **ORM:** Prisma
 - **Hosting:** (Vercel/Netlify/Other)
 
 ## Getting Started
@@ -19,6 +26,7 @@ This project is designed to create a simple ads website where users can register
 ### Prerequisites
 - Node.js and npm installed
 - Supabase account
+- Prisma CLI installed
 - Git installed
 
 ### Installation
@@ -26,8 +34,8 @@ This project is designed to create a simple ads website where users can register
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/litehacker/supabase-nextjs-shadcn.git
-   cd supabase-nextjs-shadcn
+   git clone https://github.com/your-username/your-repo.git
+   cd your-repo
    ```
 
 2. **Install dependencies:**
@@ -38,11 +46,12 @@ This project is designed to create a simple ads website where users can register
 
 3. **Set up environment variables:**
 
-   Create a `.env` file in the root directory and add your Supabase project URL and anon key:
+   Create a `.env` file in the root directory and add your Supabase project URL, API key, and database connection string:
 
    ```bash
-   REACT_APP_SUPABASE_URL=your-supabase-url
-   REACT_APP_SUPABASE_ANON_KEY=your-supabase-anon-key
+   DATABASE_URL=postgresql://user:password@host:port/database
+   SUPABASE_URL=your-supabase-url
+   SUPABASE_ANON_KEY=your-supabase-anon-key
    ```
 
 ### Running the Project
@@ -56,6 +65,9 @@ This will start the development server. Open [http://localhost:3000](http://loca
 ## Project Structure
 
 ```
+/prisma
+  /migrations    # Database migration files
+  schema.prisma  # Prisma schema file
 /src
   /components    # React components
   /pages         # Page components
@@ -69,23 +81,45 @@ README.md        # Project documentation
 
 ## Database Schema
 
-### Profiles Table
+### Prisma Schema
 
-| Column      | Type    | Description                   |
-|-------------|---------|-------------------------------|
-| id          | UUID    | Primary key, references auth.users |
-| username    | Text    | Unique username               |
-| created_at  | Timestamp | Auto-generated creation time |
+Edit the `schema.prisma` file to define your database schema:
 
-### Ads Table
+```prisma
+generator client {
+  provider = "prisma-client-js"
+}
 
-| Column      | Type    | Description                   |
-|-------------|---------|-------------------------------|
-| id          | UUID    | Primary key, auto-generated   |
-| user_id     | UUID    | References profiles(id)       |
-| title       | Text    | Ad title                      |
-| description | Text    | Ad description                |
-| created_at  | Timestamp | Auto-generated creation time |
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  createdAt DateTime @default(now())
+  ads       Ad[]
+}
+
+model Ad {
+  id          String   @id @default(uuid())
+  userId      String
+  title       String
+  description String
+  createdAt   DateTime @default(now())
+
+  user Profile @relation(fields: [userId], references: [id])
+}
+```
+
+### Migrate Database
+
+Run the following commands to generate and apply the database migration:
+
+```bash
+npx prisma migrate dev --name init
+```
 
 ## Authentication
 
@@ -139,40 +173,63 @@ To enable email/password authentication:
 
 ## CRUD Operations
 
+### Prisma Client
+
+Generate Prisma client by running:
+
+```bash
+npx prisma generate
+```
+
 ### Fetch Ads
 
 ```javascript
-const { data: ads, error } = await supabase
-  .from('ads')
-  .select('*');
+import { PrismaClient } from '@prisma/client'
+
+const prisma = new PrismaClient()
+
+const ads = await prisma.ad.findMany()
 ```
 
 ### Create Ad
 
 ```javascript
-const { data, error } = await supabase
-  .from('ads')
-  .insert([
-    { user_id: user.id, title: 'Ad Title', description: 'Ad Description' }
-  ]);
+import { PrismaClient } from '@prisma/client'
+
+const prisma = new PrismaClient()
+
+const ad = await prisma.ad.create({
+  data: {
+    userId: 'user-id',
+    title: 'Ad Title',
+    description: 'Ad Description',
+  },
+})
 ```
 
 ### Update Ad
 
 ```javascript
-const { data, error } = await supabase
-  .from('ads')
-  .update({ title: 'Updated Title' })
-  .eq('id', 'ad-id');
+import { PrismaClient } from '@prisma/client'
+
+const prisma = new PrismaClient()
+
+const updatedAd = await prisma.ad.update({
+  where: { id: 'ad-id' },
+  data: { title: 'Updated Title' },
+})
 ```
 
 ### Delete Ad
 
 ```javascript
-const { data, error } = await supabase
-  .from('ads')
-  .delete()
-  .eq('id', 'ad-id');
+import { PrismaClient } from '@prisma/client'
+
+const prisma = new PrismaClient()
+
+const deletedAd = await prisma.ad.delete({
+  where: { id: 'ad-id' },
+})
 ```
 
 ## Deployment
@@ -196,4 +253,4 @@ const { data, error } = await supabase
 
 ---
 
-This wiki structure provides a comprehensive guide for setting up and developing your ads website project using Supabase. You can adapt and expand it based on your specific needs and updates to the project.
+This updated guide incorporates Prisma ORM into the project setup and development process. Adjust the instructions according to your specific requirements and preferences.
