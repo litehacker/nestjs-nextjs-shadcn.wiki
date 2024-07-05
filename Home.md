@@ -18,7 +18,7 @@ This project is designed to create a simple ads website where users can register
 ## Getting Started
 
 ### Prerequisites
-- Node.js and npm installed
+- Node.js and pnpm installed
 - Supabase account
 - Prisma CLI installed
 - Git installed
@@ -35,7 +35,7 @@ This project is designed to create a simple ads website where users can register
 2. **Install dependencies:**
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 3. **Set up environment variables:**
@@ -51,7 +51,7 @@ This project is designed to create a simple ads website where users can register
 ### Running the Project
 
 ```bash
-npm start
+pnpm start
 ```
 
 This will start the development server. Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
@@ -231,7 +231,7 @@ const deletedAd = await prisma.ad.delete({
 1. **Build the project:**
 
    ```bash
-   npm run build
+   pnpm build
    ```
 
 2. **Deploy to Vercel/Netlify:**
