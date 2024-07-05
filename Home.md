@@ -1,5 +1,3 @@
-## Home
-
 **Welcome to the Supabase Ads Website Project!**
 
 This project is designed to create a simple ads website where users can register with social accounts, post ads, view ads, and have different roles like user, public, and administrator.
